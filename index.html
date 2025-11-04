@@ -1,0 +1,405 @@
+﻿<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ともりん | 自己紹介</title>
+    <meta name="description" content="ともりんの自己紹介とリンク集" />
+    <style>
+      :root {
+        --bg: #f4f4f4;
+        --surface: #ffffff;
+        --surface-soft: #f7f7f7;
+        --fg: #111111;
+        --fg-soft: #5a5a5a;
+        --border: rgba(17, 17, 17, 0.12);
+        --accent-strong: #0f0f0f;
+        --accent-mid: #3a3a3a;
+        --accent-light: #b5b5b5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        max-width: 760px;
+        margin: 56px auto 96px;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+
+      header.profile {
+        position: relative;
+        background: var(--surface);
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+
+      header.profile .cover {
+        height: 140px;
+        background: var(--accent-strong);
+      }
+
+      header.profile .profile-inner {
+        padding: 0 32px 42px;
+      }
+
+      .avatar {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        border: 6px solid var(--surface);
+        margin: -86px auto 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        margin-bottom: 14px;
+      }
+
+      header.profile h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 40px);
+        letter-spacing: 0.03em;
+      }
+
+      .lead {
+        margin: 12px auto 14px;
+        max-width: 480px;
+        font-size: 15px;
+        color: var(--fg-soft);
+      }
+
+      .bio-intro {
+        margin: 0 auto 22px;
+        max-width: 520px;
+        font-size: 15px;
+      }
+
+      .roles {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+      }
+
+      .roles li {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--fg-soft);
+      }
+
+      section.link-group {
+        background: var(--surface);
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        padding: 28px 26px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+      }
+
+      section.link-group h2 {
+        margin: 0 0 16px;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+      }
+
+      .group-note {
+        margin: -6px 0 18px;
+        font-size: 13px;
+        color: var(--fg-soft);
+      }
+
+      .link-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .link-card {
+        --accent: var(--accent-light);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        text-decoration: none;
+        transition: transform 0.08s ease-out, box-shadow 0.18s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        border-left: 6px solid var(--accent);
+      }
+
+      .link-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .link-card:focus-visible {
+        outline: 3px solid var(--accent-mid);
+        outline-offset: 2px;
+      }
+
+      .link-card .text {
+        flex: 1;
+      }
+
+      .link-label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-light);
+      }
+
+      .link-title {
+        display: block;
+        margin-top: 4px;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .link-caption {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--fg-soft);
+      }
+
+      .icon {
+        font-size: 20px;
+      }
+
+      .accent-strong { --accent: var(--accent-strong); }
+      .accent-mid { --accent: var(--accent-mid); }
+      .accent-light { --accent: var(--accent-light); }
+
+      footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--fg-soft);
+        padding-bottom: 32px;
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          margin: 36px auto 64px;
+          padding: 0 16px;
+          gap: 28px;
+        }
+
+        header.profile .profile-inner {
+          padding: 0 20px 36px;
+        }
+
+        .link-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .icon {
+          align-self: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="profile" id="top">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="profile-inner">
+          <div class="avatar">
+            <img src="1000002519.webp" alt="ともりんのアイコン" />
+          </div>
+          <div class="badge">毎日 平日 6:00-6:30 ライブ配信</div>
+          <h1>ともりん</h1>
+          <p class="lead">フリーランス10年目 / イラストレーター・オンライン講師・ビジネスアドバイザー</p>
+          <p class="bio-intro">映画と読書、そして梅干しが大好き。言葉とイラストで、あなたの物語づくりをサポートします。</p>
+          <ul class="roles">
+            <li>フリーランス10年目</li>
+            <li>イラストレーター</li>
+            <li>オンライン講師</li>
+            <li>ビジネスアドバイザー</li>
+            <li>好きなもの：映画・読書</li>
+            <li>好きな食べ物：梅干し</li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="link-group" aria-labelledby="main-links">
+        <h2 id="main-links">メインリンク</h2>
+        <p class="group-note">ともりんを知る・読む・見るための定番リンク。</p>
+        <div class="link-list">
+          <a class="link-card accent-mid" href="https://stand.fm/channels/5f5f1e38f04555115d581fc5" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">ともりんを知る</span>
+              <span class="link-title">Stand.fm ライブ配信</span>
+              <span class="link-caption">スタンドエフエムリンク</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-strong" href="https://coconala.com/users/1157693/" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">ともりんに頼む</span>
+              <span class="link-title">ココナラ プロフィール</span>
+              <span class="link-caption">お仕事・相談のご依頼はこちら</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-light" href="https://note.com/language123" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">ともりんを読む</span>
+              <span class="link-title">note</span>
+              <span class="link-caption">noteのリンク</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-strong" href="https://youtube.com/@japanese.blog.zibunstory?si=PpnfnhZwQ4MzV6mn" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">ともりんを見る</span>
+              <span class="link-title">YouTube チャンネル</span>
+              <span class="link-caption">YouTubeを見る</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="link-group" aria-labelledby="courses">
+        <h2 id="courses">講座で学ぶ</h2>
+        <p class="group-note">スタエフ講座とココナラ講座で伴走します。</p>
+        <div class="link-list">
+          <a class="link-card accent-mid" href="https://coconala.com/services/1780145" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">スタエフ講座のリンク</span>
+              <span class="link-title">インスタ・Xが止まった人でも、音声なら続く。</span>
+              <span class="link-caption">スタエフ講座をチェック</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-light" href="https://coconala.com/services/1792184" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">ココナラ講座のリンク</span>
+              <span class="link-title">「ママ、今日も一緒にいられたね」こどもとの時間が増える副業。</span>
+              <span class="link-caption">ココナラ講座の詳細はこちら</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="link-group" aria-labelledby="ai-journal">
+        <h2 id="ai-journal">AI挑戦記録を読む</h2>
+        <p class="group-note">日々の学びと実践をnoteにまとめています。</p>
+        <div class="link-list">
+          <a class="link-card accent-mid" href="https://note.com/language123" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">AI挑戦記録</span>
+              <span class="link-title">noteのリンク</span>
+              <span class="link-caption">AI挑戦記録を読む</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="link-group" aria-labelledby="sns">
+        <h2 id="sns">SNS</h2>
+        <p class="group-note">日々の発信や最新情報はこちらから。</p>
+        <div class="link-list">
+          <a class="link-card accent-strong" href="https://x.com/ZibunDokyumenta?t=K4VrIfYjvZ25CbQEukqjQg&s=09" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">エックスはこちら</span>
+              <span class="link-title">𝕏（Twitter）</span>
+              <span class="link-caption">日々の気づきや告知を投稿しています。</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-mid" href="https://www.instagram.com/tomo.rin.comics?igsh=MWh3bnc5MGloODV3" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">インスタグラムはこちら</span>
+              <span class="link-title">Instagram</span>
+              <span class="link-caption">作品や制作の裏側をシェアしています。</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+          <a class="link-card accent-light" href="https://www.threads.com/@tomo.rin.comics" target="_blank" rel="noopener">
+            <div class="text">
+              <span class="link-label">スレッズはこちら</span>
+              <span class="link-title">Threads</span>
+              <span class="link-caption">軽やかな気づきを Threads で発信。</span>
+            </div>
+            <span class="icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="link-group" aria-labelledby="contact">
+        <h2 id="contact">お問い合わせ</h2>
+        <p class="group-note">お仕事やご相談はメールでお気軽にどうぞ。</p>
+        <div class="link-list">
+          <a class="link-card accent-mid" href="mailto:minibaby.photo8@gmail.com">
+            <div class="text">
+              <span class="link-label">メールアドレス</span>
+              <span class="link-title">minibaby.photo8@gmail.com</span>
+              <span class="link-caption">お問い合わせはこちらから</span>
+            </div>
+            <span class="icon" aria-hidden="true">✉</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>© ともりん</p>
+      </footer>
+    </div>
+  </body>
+</html>
